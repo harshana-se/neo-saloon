@@ -24,6 +24,6 @@ model User {
   status String @default("ACTIVE") //ACTIVE, INACTIVE, SUSPENDED
   createsAt DateTime @default(now())
   lastLogin DateTime?
-  Privileges String[] @default([]) //["CREATE", "READ", "UPDATE", "DELETE"]
+  privileges String[] @default([]) //["CREATE", "READ", "UPDATE", "DELETE"]
 } // gender, emailVerified, phoneVerified
 
