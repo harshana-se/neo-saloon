@@ -12,14 +12,18 @@ datasource db {
   provider = "postgresql"
 }
 
-model Student{
-  email String @id
-  name String
-  town String
-}
+model User {
+  id String @id @default(uuid())
+  email String @unique
+  firstName String
+  lastName String
+  age Int
+  phone Int
+  password String
+  role String @default("CUSTOMER")
+  status String @default("ACTIVE") //ACTIVE, INACTIVE, SUSPENDED
+  createsAt DateTime @default(now())
+  lastLogin DateTime?
+  Privileges String[] @default([]) //["CREATE", "READ", "UPDATE", "DELETE"]
+} // gender, emailVerified, phoneVerified
 
-model Course{
-  id String @id
-  name String
-  durationTime Float
-}
